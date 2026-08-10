@@ -120,8 +120,7 @@ paperwork because complaints and club requests are handled inside the system.
 
 **Frontend:**
 Bootstrap 5.3 from CDN with our own `style.css` on top. The pages use the Bootstrap grid, cards,
-tables and badges, so they also work on a mobile screen. The sidebar turns into a slide out menu on
-small screens. The only JavaScript is the Bootstrap bundle and a confirm box before deleting
+tables and badges. The only JavaScript is the Bootstrap bundle and a confirm box before deleting
 something.
 
 **Backend:**
@@ -145,7 +144,7 @@ members and announcements when a club is deleted.
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/CampusHub.git
+git clone https://github.com/arpabhowmick34/CampusHub.git
 
 # Put the folder inside your web folder
 #   Windows : C:\xampp\htdocs\CampusHub
@@ -160,9 +159,9 @@ cp config/config.example.php config/config.php
 #   define("DB_PASS", "");
 
 # Import the database
-mysql -u root -p < database/campushub.sql            # 9 tables
-mysql -u root -p campushub < database/bus_seed.sql   # 5 bus trips
-mysql -u root -p campushub < database/demo_seed.sql  # test accounts and demo data
+mysql -u root -p < database/campushub.sql           
+mysql -u root -p campushub < database/bus_seed.sql  
+mysql -u root -p campushub < database/demo_seed.sql
 
 # Start XAMPP and open
 #   http://localhost/CampusHub/
