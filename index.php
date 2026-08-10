@@ -1,37 +1,37 @@
 <?php
 
-require_once "config/Database.php";
+require_once "includes/functions.php";
 
-$database = new Database();
+// if already logged in go to dashboard
+if (isLoggedIn()) {
+    redirect(url("views/dashboard.php"));
+}
 
-$conn = $database->connect();
+$pageTitle = "Home";
 
-echo "<h2>Database Connected Successfully!</h2>";
-
-?>
-<?php
-
-require_once "classes/User.php";
-
-$user = new User();
-
-echo "User Class Created Successfully!";
+include("includes/header.php");
 
 ?>
-
-<?php include("includes/header.php"); ?>
 
 <div class="container mt-5">
 
-    <h1 class="text-center">CampusHub Pro</h1>
+    <div class="text-center">
 
-    <p class="text-center">Smart University Management System</p>
+        <h1 class="display-4">CampusHub Pro</h1>
 
-    <div class="text-center mt-4">
+        <p class="lead text-muted">Smart University Management Platform</p>
 
-        <a href="views/register.php" class="btn btn-primary">Register</a>
+        <div class="mt-4">
 
-        <a href="views/login.php" class="btn btn-success">Login</a>
+            <a href="<?php echo url('views/register.php'); ?>" class="btn btn-primary btn-lg me-2">
+                Register
+            </a>
+
+            <a href="<?php echo url('views/login.php'); ?>" class="btn btn-success btn-lg">
+                Login
+            </a>
+
+        </div>
 
     </div>
 

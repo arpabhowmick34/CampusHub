@@ -1,0 +1,12 @@
+# Real credentials - never commit this file
+config/config.php
+
+# Uploaded files (keep the folders, ignore the contents)
+uploads/*/*
+!uploads/*/.gitkeep
+
+# Editor / OS junk
+.DS_Store
+.vscode/
+.idea/
+*.log

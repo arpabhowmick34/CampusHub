@@ -1,28 +1,33 @@
 <?php
 
-date_default_timezone_set('Asia/Dhaka');
+require_once __DIR__ . "/config.php";
+
+date_default_timezone_set(APP_TIMEZONE);
 
 class Database
 {
-    private $host = "localhost";
-    private $dbname = "campushub";
-    private $username = "root";
-    private $password = "";
-
     protected $conn;
+
+    // static = shared by all objects, so we open only one connection
+    private static $sharedConn = null;
 
     public function connect()
     {
-        $this->conn = new mysqli(
-            $this->host,
-            $this->username,
-            $this->password,
-            $this->dbname
-        );
+        if (self::$sharedConn == null) {
 
-        if ($this->conn->connect_error) {
-            die("Database Connection Failed!");
+            try {
+
+                self::$sharedConn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+
+                self::$sharedConn->set_charset("utf8mb4");
+
+            } catch (mysqli_sql_exception $e) {
+
+                die("Database connection failed. Is MySQL running? Check config/config.php");
+            }
         }
+
+        $this->conn = self::$sharedConn;
 
         return $this->conn;
     }

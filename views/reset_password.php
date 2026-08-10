@@ -1,109 +1,109 @@
 <?php
 
+require_once "../includes/functions.php";
 require_once "../classes/User.php";
+
+// reset_email is only set by verify_otp.php after the code was correct.
+// we do not take the email from the form, because that can be edited.
+if (!isset($_SESSION['reset_email'])) {
+    setMessage("Please verify your code first.", "warning");
+    redirect(url("views/forgot_password.php"));
+}
+
+$email = $_SESSION['reset_email'];
 
 $message = "";
 
-$email = "";
+if (isset($_POST['reset'])) {
 
-if(isset($_GET['email']))
-{
-    $email = $_GET['email'];
+    $password = $_POST['password'];
+
+    $confirm = $_POST['confirm_password'];
+
+    if ($password != $confirm) {
+
+        $message = "The two passwords do not match.";
+
+    } else {
+
+        $user = new User();
+
+        $result = $user->resetPassword($email, $password);
+
+        if ($result == "success") {
+
+            // clear it so this page cannot be used again
+            unset($_SESSION['reset_email']);
+
+            setMessage("Password reset successfully. Please login.", "success");
+
+            redirect(url("views/login.php"));
+
+        } else {
+            // password rule errors
+            $message = $user->errorMessage($result);
+        }
+    }
 }
 
-if(isset($_POST['reset']))
-{
-    $user = new User();
-
-    $result = $user->resetPassword(
-        $_POST['email'],
-        $_POST['password']
-    );
-
-   if($result=="success")
-   {
-    header("Location: login.php?reset=success");
-    exit();
-    }
-    else
-    {
-        $message="Failed!";
-    }
-}
+$pageTitle = "Reset Password";
 
 include("../includes/header.php");
 
 ?>
 
-<div class="container mt-5">
+<div class="container auth-page">
 
-<div class="row justify-content-center">
+    <div class="row justify-content-center">
 
-<div class="col-md-5">
+        <div class="col-md-5">
 
-<div class="card shadow">
+            <div class="card shadow">
 
-<div class="card-header bg-success">
+                <div class="card-header bg-success text-white">
 
-<h3 class="text-center">
+                    <h3 class="text-center mb-0">Reset Password</h3>
 
-Reset Password
+                </div>
 
-</h3>
+                <div class="card-body">
 
-</div>
+                    <?php if ($message != "") { ?>
+                        <div class="alert alert-danger"><?php echo e($message); ?></div>
+                    <?php } ?>
 
-<div class="card-body">
+                    <p class="text-muted">
+                        Setting a new password for <strong><?php echo e($email); ?></strong>
+                    </p>
 
-<?php
+                    <form method="POST">
 
-if($message!="")
-{
-    echo "<div class='alert alert-success'>$message</div>";
-}
+                        <div class="mb-3">
+                            <label>New Password</label>
+                            <input type="password" name="password" class="form-control" required>
+                            <small class="text-muted">
+                                At least 8 characters, with an uppercase letter, a lowercase letter and a number.
+                            </small>
+                        </div>
 
-?>
+                        <div class="mb-3">
+                            <label>Confirm New Password</label>
+                            <input type="password" name="confirm_password" class="form-control" required>
+                        </div>
 
-<form method="POST">
+                        <button type="submit" name="reset" class="btn btn-success w-100">
+                            Reset Password
+                        </button>
 
-<label>Email</label>
+                    </form>
 
-<input
-type="email"
-name="email"
-class="form-control"
-value="<?php echo $email; ?>"
-readonly>
+                </div>
 
-<br>
+            </div>
 
-<label>New Password</label>
+        </div>
 
-<input
-type="password"
-name="password"
-class="form-control"
-required>
-
-<br>
-
-<button
-class="btn btn-success w-100"
-name="reset">
-
-Reset Password
-
-</button>
-
-</form>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
+    </div>
 
 </div>
 

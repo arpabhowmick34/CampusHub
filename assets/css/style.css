@@ -1,0 +1,85 @@
+/* ============================================================
+   CampusHub Pro - my own styles on top of Bootstrap
+   ============================================================ */
+
+body {
+    background-color: #f4f6f9;
+}
+
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+    background-color: #212529;
+    min-height: calc(100vh - 56px);
+    padding: 20px 12px;
+}
+
+.sidebar-title {
+    color: #8a929a;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 10px 0 6px 10px;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    color: #dee2e6;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.sidebar-link:hover {
+    background-color: #343a40;
+    color: #ffffff;
+}
+
+.sidebar-link.active {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+.sidebar-link.disabled {
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+
+/* ---------- Cards ---------- */
+
+.stat-card {
+    border: none;
+    border-radius: 10px;
+}
+
+.stat-card h3 {
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.stat-card p {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+
+/* ---------- Profile picture ---------- */
+
+.profile-photo {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ---------- Auth pages (login / register) ---------- */
+
+.auth-page {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}

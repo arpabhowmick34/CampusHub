@@ -1,14 +1,14 @@
 <?php
 
-session_start();
+require_once "includes/functions.php";
 
 session_unset();
 
 session_destroy();
 
-header("Location: views/login.php");
+// start a new session just for the message
+session_start();
 
-exit();
+setMessage("You have been logged out.", "success");
 
-
-?>
+redirect(url("views/login.php"));

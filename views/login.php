@@ -1,156 +1,107 @@
 <?php
 
-session_start();
-
+require_once "../includes/functions.php";
 require_once "../classes/User.php";
+
+if (isLoggedIn()) {
+    redirect(url("views/dashboard.php"));
+}
 
 $message = "";
 
+$email = "";
 
-if(isset($_GET['registered']))
-{
-    $message = "Registration Successful! Please Login.";
-}
+if (isset($_POST['login'])) {
 
-if(isset($_POST['login']))
-{
+    $email = trim($_POST['email']);
 
-   
     $user = new User();
 
-    $result = $user->login(
-        $_POST['email'],
-        $_POST['password']
-    );
+    $result = $user->login($email, $_POST['password']);
 
-   
-   if(is_array($result))
-{
-    $_SESSION['user']=$result;
+    // login() gives the user row when it works
+    if (is_array($result)) {
 
-    header("Location: dashboard.php");
-    exit();
+        // keep only what is needed, not the password
+        $_SESSION['user'] = array(
+            "id"    => $result['id'],
+            "name"  => $result['name'],
+            "email" => $result['email'],
+            "role"  => $result['role']
+        );
+
+        redirect(url("views/dashboard.php"));
+
+    } else {
+        $message = $user->errorMessage($result);
+    }
 }
-else
-{
-    $message="Invalid Email or Password!";
-}
-}
+
+$pageTitle = "Login";
 
 include("../includes/header.php");
 
-
-?>
-<?php
-if(isset($_GET['reset']))
-{
-    echo '<div class="alert alert-success">
-            Password Reset Successfully. Please Login.
-          </div>';
-}
 ?>
 
-<div class="container mt-5">
+<div class="container auth-page">
 
-<div class="row justify-content-center">
+    <div class="row justify-content-center">
 
-<div class="col-md-5">
+        <div class="col-md-5">
 
-<div class="card shadow">
+            <div class="card shadow">
 
-<div class="card-header bg-success text-white">
+                <div class="card-header bg-success text-white">
 
-<h3 class="text-center">
+                    <h3 class="text-center mb-0">Login</h3>
 
-Login
+                </div>
 
-</h3>
+                <div class="card-body">
 
-</div>
+                    <?php showMessage(); ?>
 
-<div class="card-body">
+                    <?php if ($message != "") { ?>
+                        <div class="alert alert-danger"><?php echo e($message); ?></div>
+                    <?php } ?>
 
-<?php
+                    <form method="POST">
 
-if($message!="")
-{
-    echo "<div class='alert alert-danger'>$message</div>";
-}
+                        <div class="mb-3">
+                            <label>Email</label>
+                            <input type="email" name="email" class="form-control"
+                                   value="<?php echo e($email); ?>" required>
+                        </div>
 
-?>
+                        <div class="mb-3">
+                            <label>Password</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
 
-<form method="POST">
+                        <button type="submit" name="login" class="btn btn-success w-100">
+                            Login
+                        </button>
 
-<div class="mb-3">
+                        <div class="text-center mt-3">
+                            <a href="forgot_password.php" class="fw-bold">Forgot Password?</a>
+                        </div>
 
-<label>Email</label>
+                        <hr>
 
-<input
-type="email"
-name="email"
-class="form-control"
-required>
+                        <div class="text-center">
+                            <p class="mb-2">Don't have an account?</p>
+                            <a href="register.php" class="btn btn-outline-primary w-100">Register Now</a>
+                        </div>
 
-</div>
+                    </form>
 
-<div class="mb-3">
+                </div>
 
-<label>Password</label>
+            </div>
 
-<input
-type="password"
-name="password"
-class="form-control"
-required>
+        </div>
 
-</div>
-
-<button
-type="submit"
-name="login"
-class="btn btn-success w-100">
-
-Login
-
-</button>
-
-<div class="text-center mt-3">
-
-    <a href="forgot_password.php" class="fw-bold">
-
-        Forgot Password?
-
-    </a>
-
-</div>
-
-<hr>
-
-<div class="text-center">
-
-    <p class="mb-2">
-
-        Don't have an account?
-
-    </p>
-
-    <a href="register.php" class="btn btn-outline-primary w-100">
-
-        Register Now
-
-    </a>
-
-</div>
-
-</form>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
+    </div>
 
 </div>
 
