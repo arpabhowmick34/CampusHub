@@ -209,4 +209,4 @@ tables and all the data in one file. In phpMyAdmin use the Import tab.
 
 ## 🎥 Demo Video
 
-👉 [Watch Project Demo](#) *(add your video link here)*
+👉 [https://youtu.be/J4UCM6q-Iuk](#) *(add your video link here)*
